@@ -1,0 +1,17 @@
+{
+  "name": "LegalSettings",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Settings key (e.g. aspi_credentials, rechtsgpt_credentials)"
+    },
+    "value": {
+      "type": "object",
+      "description": "Settings value (JSON object with credentials)"
+    }
+  },
+  "required": [
+    "key"
+  ]
+}

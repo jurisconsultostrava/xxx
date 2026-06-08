@@ -1,0 +1,61 @@
+{
+  "name": "TriageSession",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Session name"
+    },
+    "total_documents": {
+      "type": "number",
+      "default": 0,
+      "description": "Total number of documents in session"
+    },
+    "urgent_count": {
+      "type": "number",
+      "default": 0
+    },
+    "important_count": {
+      "type": "number",
+      "default": 0
+    },
+    "delegate_count": {
+      "type": "number",
+      "default": 0
+    },
+    "low_count": {
+      "type": "number",
+      "default": 0
+    },
+    "total_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Total amount of invoices"
+    },
+    "nearest_deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "legal_warnings_count": {
+      "type": "number",
+      "default": 0
+    },
+    "ai_summary": {
+      "type": "string",
+      "description": "AI-generated triage summary (markdown)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "processing",
+        "completed",
+        "error"
+      ],
+      "default": "processing"
+    }
+  },
+  "required": [
+    "name",
+    "status"
+  ]
+}

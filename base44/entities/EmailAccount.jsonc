@@ -1,0 +1,50 @@
+{
+  "name": "EmailAccount",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Friendly name (e.g. Hlavn\u00ed schr\u00e1nka)"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address / IMAP username"
+    },
+    "imap_host": {
+      "type": "string"
+    },
+    "imap_port": {
+      "type": "number",
+      "default": 993
+    },
+    "password": {
+      "type": "string",
+      "description": "IMAP password (stored encrypted)"
+    },
+    "only_unseen": {
+      "type": "boolean",
+      "default": true
+    },
+    "limit": {
+      "type": "number",
+      "default": 20
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "last_sync": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_sync_count": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "imap_host",
+    "password"
+  ]
+}

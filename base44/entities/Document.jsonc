@@ -1,0 +1,125 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title or filename"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of the uploaded file"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "DATOVKA",
+        "EMAIL",
+        "FAKTURA",
+        "JIN\u00c9"
+      ],
+      "description": "Type of document"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "urgent",
+        "important",
+        "delegate",
+        "low"
+      ],
+      "description": "Priority level"
+    },
+    "legal_relevance": {
+      "type": "string",
+      "enum": [
+        "SOUD",
+        "\u00da\u0158AD",
+        "DA\u0147",
+        "SMLOUVA",
+        "EXEKUCE",
+        "INSOLVENCE",
+        "INFO",
+        "PR\u00c1VN\u00cd RIZIKO"
+      ],
+      "description": "Legal relevance category"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": [
+        "CZ",
+        "AM",
+        "DACH",
+        "EU",
+        "INT"
+      ],
+      "default": "CZ",
+      "description": "Legal jurisdiction for analysis"
+    },
+    "sender": {
+      "type": "string",
+      "description": "Sender of the document"
+    },
+    "summary": {
+      "type": "string",
+      "description": "AI-generated summary"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Important deadline if any"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Financial amount if applicable"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "CZK",
+        "EUR",
+        "USD"
+      ],
+      "description": "Currency of the amount"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "processing",
+        "analyzed",
+        "resolved",
+        "archived"
+      ],
+      "default": "new",
+      "description": "Processing status"
+    },
+    "ai_analysis": {
+      "type": "string",
+      "description": "Full AI legal analysis (markdown)"
+    },
+    "ai_response_draft": {
+      "type": "string",
+      "description": "AI-generated response draft (markdown)"
+    },
+    "triage_session_id": {
+      "type": "string",
+      "description": "ID of the triage session this document belongs to"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for the document"
+    },
+    "notes": {
+      "type": "string",
+      "description": "User notes"
+    }
+  },
+  "required": [
+    "title",
+    "status"
+  ]
+}

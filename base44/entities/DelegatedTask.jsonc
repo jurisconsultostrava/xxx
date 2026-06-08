@@ -1,0 +1,63 @@
+{
+  "name": "DelegatedTask",
+  "type": "object",
+  "properties": {
+    "document_id": {
+      "type": "string"
+    },
+    "document_title": {
+      "type": "string"
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "task_description": {
+      "type": "string",
+      "description": "What needs to be done"
+    },
+    "ai_instructions": {
+      "type": "string",
+      "description": "AI-generated instructions for the contact"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sent",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "urgent",
+        "important",
+        "normal"
+      ],
+      "default": "normal"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_title",
+    "contact_name",
+    "contact_email",
+    "task_description",
+    "status"
+  ]
+}
